@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs";
 
+    flake-compat = {
+      url = "github:NixOS/flake-compat";
+      flake = false;
+    };
+
     idris = {
       url = "github:idris-lang/Idris2";
       inputs.nixpkgs.follows = "nixpkgs";
