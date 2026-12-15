@@ -173,7 +173,9 @@
           "alejandra"
         ],
         "idris": "idris_2",
-        "idris2Lsp": "idris2Lsp_2",
+        "idris2Lsp": [
+          "idris2Lsp"
+        ],
         "lspLib": "lspLib",
         "nixpkgs": [
           "nixpkgs"
@@ -185,38 +187,6 @@
         "owner": "idris-community",
         "repo": "idris2-lsp",
         "rev": "f1d0e7edc0e92bfdf3fd70d299bda3636e6b1094",
-        "type": "github"
-      },
-      "original": {
-        "owner": "idris-community",
-        "repo": "idris2-lsp",
-        "type": "github"
-      }
-    },
-    "idris2Lsp_2": {
-      "inputs": {
-        "alejandra": [
-          "alejandra"
-        ],
-        "idris": [
-          "idris"
-        ],
-        "idris2Lsp": [
-          "idris2Lsp"
-        ],
-        "lspLib": [
-          "lspLib"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1757515244,
-        "narHash": "sha256-uYmg9Jd98RiO5SpRFox2xNAxY4nocPuK//zxuaIi/DM=",
-        "owner": "idris-community",
-        "repo": "idris2-lsp",
-        "rev": "81344545c134c8e7105ecf1fdd7a1caae6647035",
         "type": "github"
       },
       "original": {
