@@ -61,6 +61,38 @@
         "type": "github"
       }
     },
+    "flake-compat_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "flake-compat_3": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -115,6 +147,7 @@
     },
     "idris": {
       "inputs": {
+        "flake-compat": "flake-compat_2",
         "flake-utils": "flake-utils",
         "idris-emacs-src": "idris-emacs-src",
         "nixpkgs": [
@@ -122,11 +155,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781306829,
-        "narHash": "sha256-rpEGjDPix+pMaGGwWaXKuZHvDhb55j+B1FYAnRzFKJo=",
+        "lastModified": 1797522553,
+        "narHash": "sha256-PhbmHwuuP4PIS0nu8kWk7CtkLlrvWq8oY6Ge904vo2o=",
         "owner": "idris-lang",
         "repo": "Idris2",
-        "rev": "6ca00e72e32849cb35e5c262904e9c3cffc1a9a4",
+        "rev": "8943b6eb9cff49cbb3019c264bd60bfc1d36a777",
         "type": "github"
       },
       "original": {
@@ -172,6 +205,7 @@
         "alejandra": [
           "alejandra"
         ],
+        "flake-compat": "flake-compat_3",
         "idris": "idris_2",
         "idris2Lsp": [
           "idris2Lsp"
@@ -182,11 +216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1781327157,
-        "narHash": "sha256-2NceM4lLy69MeF2ec8TnZFXNl4bvmrWufKRs7lHEuSU=",
+        "lastModified": 1797564423,
+        "narHash": "sha256-l0ZWm71+HOiW4zUDgwAYbXAhpISOxwgTCIWd8qYNdYo=",
         "owner": "idris-community",
         "repo": "idris2-lsp",
-        "rev": "f1d0e7edc0e92bfdf3fd70d299bda3636e6b1094",
+        "rev": "ae8248df721170c7e54faedf196905874115584c",
         "type": "github"
       },
       "original": {
@@ -205,11 +239,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1765964722,
-        "narHash": "sha256-NBXSDN9oNXP7Q3SWocvMXdwQP+pAEOBnHLA0dBqnjVY=",
+        "lastModified": 1781306829,
+        "narHash": "sha256-rpEGjDPix+pMaGGwWaXKuZHvDhb55j+B1FYAnRzFKJo=",
         "owner": "idris-lang",
         "repo": "Idris2",
-        "rev": "0e9b01d0400593fa99b320c56f6e77406a4eb968",
+        "rev": "6ca00e72e32849cb35e5c262904e9c3cffc1a9a4",
         "type": "github"
       },
       "original": {
@@ -260,11 +294,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1755177633,
-        "narHash": "sha256-maXHx/OrflIdV7XPfDCRShUGZekLbLOSFQPHnL6DxnI=",
+        "lastModified": 1788180988,
+        "narHash": "sha256-UlSM5Q6EwPgBaCe9TfDZ2VSq0pvEo0V+5d2tZDZ109Y=",
         "owner": "idris-community",
         "repo": "LSP-lib",
-        "rev": "ca77e80a392b8cfeee3aaeb150069957699cdb82",
+        "rev": "512504c6680f9ee45d82f1cc06c596cc0be7c4ea",
         "type": "github"
       },
       "original": {
@@ -275,11 +309,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1781751453,
-        "narHash": "sha256-0VgvNZBmy8Mi/4Qw3aOqoVffjn9N073FfM7HpaR1YHA=",
+        "lastModified": 1797563902,
+        "narHash": "sha256-oVMf+yEoMaClMeq43NzA35VFvQczCy2rJxbUPRQqCw4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "7890ba0a99c064446fe2178ef2f8e3abdf6ec42a",
+        "rev": "85cbaf3486d2ca7a497711744cb0322cfdacabe4",
         "type": "github"
       },
       "original": {
