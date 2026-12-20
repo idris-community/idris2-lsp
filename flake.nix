@@ -12,6 +12,7 @@
     idris = {
       url = "github:idris-lang/Idris2";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-compat.follows = "flake-compat";
     };
 
     lspLib = {
@@ -24,6 +25,7 @@
     alejandra = {
       url = "github:kamadorueda/alejandra/3.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-compat.follows = "flake-compat";
     };
 
     # chicken-and-egg situation: we don't want the version of the
@@ -34,6 +36,8 @@
       url = "github:idris-community/idris2-lsp";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.alejandra.follows = "alejandra";
+      inputs.flake-compat.follows = "flake-compat";
+      inputs.idris.inputs.flake-compat.follows = "flake-compat";
 
       # break recursion
       inputs.idris2Lsp.follows = "idris2Lsp";
