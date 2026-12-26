@@ -4,15 +4,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs";
 
-    flake-compat = {
-      url = "github:NixOS/flake-compat";
-      flake = false;
-    };
-
     idris = {
       url = "github:idris-lang/Idris2";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
     };
 
     lspLib = {
@@ -25,7 +19,6 @@
     alejandra = {
       url = "github:kamadorueda/alejandra/3.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "flake-compat";
     };
 
     # chicken-and-egg situation: we don't want the version of the
@@ -36,8 +29,6 @@
       url = "github:idris-community/idris2-lsp";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.alejandra.follows = "alejandra";
-      inputs.flake-compat.follows = "flake-compat";
-      inputs.idris.inputs.flake-compat.follows = "flake-compat";
 
       # break recursion
       inputs.idris2Lsp.follows = "idris2Lsp";
@@ -65,41 +56,20 @@
   in
     forEachSystem (
       system: let
-        pkgs = nixpkgs.legacyPackages.${system};
         idrisPkgs = idris.packages.${system};
-        buildIdris = idris.buildIdris.${system};
-        lspLib' = lspLib.packages.${system}.default;
-        supportLibrariesPath = lib.makeLibraryPath [idrisPkgs.support];
-        supportSharePath = lib.makeSearchPath "share" [idrisPkgs.support];
-
-        globalLibraries = let
-          idrName = "idris2-${idris.version}";
-        in [
-          "\\$HOME/.nix-profile/lib/${idrName}"
-          "/run/current-system/sw/lib/${idrName}"
-          "${idrisPkgs.idris2}/${idrName}"
-        ];
-        globalLibrariesPath = builtins.concatStringsSep ":" globalLibraries;
-
-        lspPkg = buildIdris {
-          ipkgName = "idris2-lsp";
-          inherit (idris) version;
-          src = ./.;
-          idrisLibraries = [idrisPkgs.idris2Api lspLib'];
-          buildInputs = [pkgs.makeWrapper];
-          postInstall = ''
-            wrapProgram $out/bin/idris2-lsp \
-              --run 'export IDRIS2_PREFIX=''${IDRIS2_PREFIX-"$HOME/.idris2"}' \
-              --suffix IDRIS2_LIBS ':' "${supportLibrariesPath}" \
-              --suffix IDRIS2_DATA ':' "${supportSharePath}" \
-              --suffix IDRIS2_PACKAGE_PATH ':' "${globalLibrariesPath}"
-          '';
+        idris2Lsp = import ./default.nix {
+          nixpkgs = nixpkgs.legacyPackages.${system};
+          buildIdris = idris.buildIdris.${system};
+          idris2 = idrisPkgs.idris2;
+          idris2Api = idrisPkgs.idris2Api;
+          lspLib = lspLib.packages.${system}.default;
+          idris2Support = idrisPkgs.support;
         };
       in {
         packages =
           idrisPkgs
           // rec {
-            idris2Lsp = lspPkg.executable;
+            inherit idris2Lsp;
             default = idris2Lsp;
           };
         formatter = alejandra.packages.${system}.default;
