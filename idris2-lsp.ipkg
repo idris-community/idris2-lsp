@@ -5,7 +5,7 @@ opts = "-Wno-shadowing"
 
 depends = idris2, lsp-lib
 
-langversion >= 0.7.0
+langversion >= 0.8.0
 
 sourcedir = "src"
 
